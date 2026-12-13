@@ -1,0 +1,56 @@
+/* style.css: the look of the profile page. The page works without it (try it: TODO 1 links it), so
+   everything here is about making it pleasant to read, on a phone first and then on wider screens. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* TODO 6: colours and type, in two rules.
+   1. In :root, name your colours as custom properties, at least three, and use them below with var():
+        :root { --ink: #1f2a37; --paper: #fbf8f3; --accent: #0f766e; }
+      Check that the text colour on the background passes a contrast checker (4.5 to 1 or more).
+   2. body: margin 0, a font-family (system-ui, sans-serif is fast and looks native on every device),
+      a line-height of 1.6, color: var(--ink) and background: var(--paper). */
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.18em;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  padding: 0.6rem 1rem;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 8px;
+}
+
+.skip:focus {
+  top: 1rem;
+}
+
+/* TODO 7: the layout. Write these four rules:
+   1. header, nav, main and footer: max-width: 70ch (a comfortable line length), margin-inline: auto,
+      and padding-inline: 1.25rem, so the text never touches the edge of a phone.
+   2. .jump ul and .skills: the items in a row that wraps onto new lines: display: flex,
+      flex-wrap: wrap and a gap. (Also list-style: none and padding: 0 to drop the bullets.)
+   3. .projects: a grid that fits as many columns as there is room for:
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.25rem;
+   4. .project: a card, with a background, a border or shadow, rounded corners and some padding. */
+
+/* TODO 8: phones, wide screens and keyboards.
+   1. img: max-width: 100% and height: auto, so a picture never sticks out of a small screen.
+   2. A media query for wider screens, written mobile first: @media (min-width: 40rem) { ... } with the
+      .intro photo and text side by side (display: flex, align-items: center and a gap).
+   3. Focus that shows: a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; } */
